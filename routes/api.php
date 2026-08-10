@@ -3,6 +3,8 @@
 use App\Http\Controllers\api\CommonController;
 use App\Http\Controllers\api\AuthController;
 use App\Http\Controllers\api\UsersController;
+use App\Http\Controllers\api\VisitorController;
+use App\Http\Controllers\api\dashboardController;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Hash;
@@ -20,6 +22,9 @@ use Laravel\Fortify\Http\Controllers\AuthenticatedSessionController;
 | be assigned to the "api" middleware group. Make something great!
 |
 */
+
+Route::post('/visitor/track', [VisitorController::class, 'track']);
+
 Route::middleware(['secure.api'])->group(function () {
     Route::post('/register', [AuthController::class, 'register']);
     Route::post('/login', [AuthController::class, 'login']);
@@ -68,12 +73,13 @@ Route::middleware(['secure.api'])->group(function () {
     Route::post('/get-blogs', [CommonController::class, 'fetchBlogs']);
     Route::post('/get-blog-by-slug', [CommonController::class, 'fetchBlogBySlug']);
     Route::post('/get-clients', [CommonController::class, 'fetchClients']);
+
 });
 
 Route::middleware(['auth:sanctum', 'throttle:api'])->group(function () {
     Route::post('/user', [UsersController::class, 'profile']);
     Route::post('/logout', [AuthController::class, 'logout']); 
-    Route::post('/dashboard-data', [DashboardController::class, 'data']);
+    Route::post('/dashboard-data', [dashboardController::class, 'data']);
 });
 
 // Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
