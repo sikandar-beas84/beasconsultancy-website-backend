@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Seometa;
+use App\Models\VisitorLog;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\File;
 
@@ -102,5 +103,11 @@ class SeometaController extends Controller
         $seo->delete();
 
         return redirect()->route('seometas.index')->with('success', 'Seometa deleted successfully.');
+    }
+
+    public function getVisitorData()
+    {
+        $visitorLogs = VisitorLog::orderBy('id','desc')->get();
+        return view('visitor-logs.index', compact('visitorLogs'));
     }
 }

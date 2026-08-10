@@ -104,6 +104,8 @@ Route::middleware(['auth:sanctum', config('jetstream.auth_session'), 'verified']
     // -------------------- Normal User Routes --------------------
     Route::middleware(['role:superadmin,user'])->group(function () {
         Route::resource('seometas', SeometaController::class)->only(['create', 'edit', 'update', 'index', 'show']);
+        Route::get('/visitor', [SeometaController::class, 'getVisitorData'])->name('visitor.data');
+
     });
 
 });

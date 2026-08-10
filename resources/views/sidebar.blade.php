@@ -154,8 +154,10 @@
                                     <li><a href="{{ url('/common') }}"><span class="sub-item">Common</span></a></li>
                                     <li><a href="{{ url('/seometas') }}"><span class="sub-item">SEO</span></a></li>
                                     <li><a href="{{ url('/socials') }}"><span class="sub-item">Socials</span></a></li>
+                                    <li><a href="{{ url('/visitor') }}"><span class="sub-item">Visitor</span></a></li>
                                 @elseif($role == 'user')
                                     <li><a href="{{ url('/seometas') }}"><span class="sub-item">SEO</span></a></li>
+                                    <li><a href="{{ url('/visitor') }}"><span class="sub-item">Visitor</span></a></li>
                                 @endif
                             </ul>
                         </div>
